@@ -1,9 +1,9 @@
 /* Conti: stile di Lei con un accento verde acqua (come l'intestazione della "Radiografia dei conti"). */
-.sec-conti { --acc: #5FB9C4; --acc-soft: rgba(95,185,196,.14); --good: #6FCF8E; --bad: #F0A08A; --warn: #F2C66D; }
-.sec-conti .sec-tabs .pill.small.on { color: #0B1620; background: var(--acc); border-color: var(--acc); }
+.sec-conti { --acc: #5FB9C4; --acc-soft: rgba(95,185,196,.14); --good: #6FCF8E; --bad: #F0A08A; --warn: var(--gold); }
+.sec-conti .sec-tabs .pill.small.on { color: var(--deep); background: var(--acc); border-color: var(--acc); }
 .sec-conti .sec-sub { color: var(--acc); }
 .fn-body { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding-bottom: 12px; }
-.fn-banner { display: flex; align-items: center; gap: 12px; justify-content: space-between; padding: 10px 14px; border-radius: 14px; background: var(--gold-soft); border: 1px solid rgba(242,198,109,.4); color: var(--gold); font-size: 14px; }
+.fn-banner { display: flex; align-items: center; gap: 12px; justify-content: space-between; padding: 10px 14px; border-radius: 14px; background: var(--gold-soft); border: 1px solid rgba(var(--gold-rgb), .4); color: var(--gold); font-size: 14px; }
 .fn-banner[hidden] { display: none; }
 
 .fn-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
@@ -23,7 +23,7 @@
 .fn-gsub { font-size: 12px; color: var(--muted); margin: -2px 2px 2px; }
 .fn-row { display: flex; gap: 12px; align-items: flex-start; text-align: left; width: 100%; padding: 11px 14px; border-radius: 14px; background: var(--card); border: 1px solid var(--line); }
 .fn-row:active { background: var(--card-press); }
-.fn-box { flex: none; width: 24px; height: 24px; border-radius: 7px; border: 1.5px solid var(--line); display: grid; place-items: center; font-size: 14px; color: #0B1620; margin-top: 1px; }
+.fn-box { flex: none; width: 24px; height: 24px; border-radius: 7px; border: 1.5px solid var(--line); display: grid; place-items: center; font-size: 14px; color: var(--deep); margin-top: 1px; }
 .fn-row.on .fn-box { background: var(--good); border-color: var(--good); }
 .fn-mid { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
 .fn-t { font-size: 15px; }
@@ -31,7 +31,7 @@
 .fn-d { font-size: 12.5px; color: var(--muted); line-height: 1.4; }
 .fn-meta { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 2px; }
 .fn-chip { font-size: 11px; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
-.fn-chip.soon { color: var(--warn); border-color: rgba(242,198,109,.5); }
+.fn-chip.soon { color: var(--warn); border-color: rgba(var(--gold-rgb), .5); }
 .fn-chip.due { color: var(--bad); border-color: rgba(240,160,138,.5); }
 .fn-amt { flex: none; font-size: 15px; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .fn-row.on .fn-amt { color: var(--muted); }
@@ -63,16 +63,16 @@
 .fn-pos { fill: var(--good); font-size: 11px; }
 .fn-neg { fill: var(--bad); font-size: 11px; }
 .fn-cat { display: grid; grid-template-columns: 170px 1fr 80px; gap: 10px; align-items: center; font-size: 13px; }
-.fn-cat-bar { height: 10px; border-radius: 5px; background: rgba(140,200,215,.08); overflow: hidden; }
+.fn-cat-bar { height: 10px; border-radius: 5px; background: rgba(var(--line-rgb), .08); overflow: hidden; }
 .fn-cat-bar span { display: block; height: 100%; border-radius: 5px; }
 .k-fisso { background: #5FB9C4; }
-.k-essenziale { background: #F2C66D; }
+.k-essenziale { background: var(--gold); }
 .k-discrezionale { background: #F0A08A; }
 .fn-cat-v { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); }
 .fn-legend { display: flex; gap: 14px; }
 .fn-legend span { display: flex; align-items: center; gap: 6px; }
 .fn-legend i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
-.fn-ncard.warn { border-color: rgba(242,198,109,.45); }
+.fn-ncard.warn { border-color: rgba(var(--gold-rgb), .45); }
 .fn-small { font-size: 12px; color: var(--muted); line-height: 1.45; }
 .fn-disc { text-align: center; padding: 6px 0; }
 .fn-row-btns { display: flex; gap: 8px; flex-wrap: wrap; }

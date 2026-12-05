@@ -20,7 +20,9 @@ window.LEI_CONFIG = {
       { label: "Allenamento", icon: "dumbbell", url: "", section: "allenamento" },
       { label: "Dispensa", icon: "box", url: "", section: "dispensa" },
       { label: "Scrittura", icon: "pen", url: "", section: "scrittura" },
-      { label: "Cerca Casa", icon: "house", url: "", section: "casa" },
+      // Cerca Casa tolta dalla Home il 2026-12-05 (dati e codice restano: per rimetterla togli il commento)
+      // { label: "Cerca Casa", icon: "house", url: "", section: "casa" },
+      { label: "Ristrutturazione", icon: "ruler", url: "", section: "ristrutturazione" },
       { label: "Cerca Lavoro", icon: "briefcase", url: "", section: "lavoro" }
     ]
   },
@@ -72,7 +74,10 @@ window.LEI_CONFIG = {
   // Pagina "Focus": durate disponibili in minuti e quella proposta all'inizio
   focus: { durations: [15, 25, 45, 60], default: 25 },
 
-  zones: [
+  // Zone di app nella Home: tolte il 2026-12-05 (richiesta di Fabio). Le app restano in "Tutte le app".
+  // Per rimetterle: rinomina zoneArchiviate in zones.
+  zones: [],
+  zoneArchiviate: [
     {
       id: "casa", title: "Casa", side: "left",
       items: [

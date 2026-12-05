@@ -1,0 +1,98 @@
+/* Sezione Ristrutturazione: stesso stile delle altre, accento salvia (il colore della cucina di casa). */
+.sec-rist { --acc: #A3B6A2; --acc-soft: rgba(163, 182, 162, .14); }
+.sec-rist .sec-sub { color: var(--acc); }
+.sec-rist .sec-tabs .pill.small.on { color: var(--deep); background: var(--acc); border-color: var(--acc); }
+
+.rs-body { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding-bottom: 8px; }
+.rs-intro { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
+.rs-group { margin: 6px 2px 0; color: var(--acc); }
+.rs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 10px; }
+.rs-card { display: flex; flex-direction: column; gap: 8px; padding: 14px 16px; text-align: left; }
+.rs-card:active { background: var(--card-press); }
+.rs-card.main { border-color: rgba(163, 182, 162, .45); }
+.rs-card.done { opacity: .6; }
+.rs-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.rs-titles { min-width: 0; }
+.rs-room { font-size: 11px; text-transform: uppercase; letter-spacing: .14em; color: var(--acc); }
+.rs-title { font-size: 18px; line-height: 1.25; margin-top: 2px; }
+.rs-sum { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.45; }
+.rs-foot { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; }
+.rs-cost { color: var(--gold); }
+.rs-todo { color: var(--muted); }
+.rs-stato { flex: none; font-size: 11px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
+.rs-stato.st-misure, .rs-stato.st-preventivo { color: var(--gold); border-color: rgba(var(--gold-rgb), .4); }
+.rs-stato.st-in_corso { color: var(--deep); background: var(--acc); border-color: var(--acc); }
+.rs-stato.st-fatto { color: var(--acc); border-color: var(--acc); }
+.rs-add { align-self: flex-start; margin-top: 4px; }
+
+.rs-casa { display: grid; grid-template-columns: 1.4fr 1fr; gap: 10px; align-items: start; }
+.rs-side { display: flex; flex-direction: column; gap: 10px; }
+.rs-panel { display: flex; flex-direction: column; gap: 8px; }
+.rs-panel .zone-h { margin: 4px 0 0; }
+.rs-room-row { display: grid; grid-template-columns: 120px 96px 1fr; gap: 10px; padding: 8px 0; border-top: 1px solid var(--line); font-size: 14px; line-height: 1.4; }
+.rs-rn { color: var(--text); }
+.rs-rm { color: var(--gold); font-variant-numeric: tabular-nums; }
+.rs-rt { color: var(--muted); }
+.rs-pal, .rs-res { display: flex; gap: 12px; align-items: flex-start; padding: 8px 0; border-top: 1px solid var(--line); text-align: left; width: 100%; }
+.rs-res.link:active { background: var(--card-press); }
+.rs-sw { display: flex; flex: none; border-radius: 8px; overflow: hidden; }
+.rs-sw i { width: 18px; height: 34px; }
+.rs-pn { font-size: 14px; }
+.rs-pt { color: var(--muted); font-size: 13px; line-height: 1.4; }
+
+.rs-box { width: min(620px, 94%); max-height: 90%; overflow-y: auto; position: relative; }
+.rs-box h3 { padding-right: 36px; }
+.rs-x { position: absolute; top: 14px; right: 14px; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); }
+.rs-states { display: flex; flex-wrap: wrap; gap: 6px; }
+.rs-states .pill.small.on { color: var(--deep); background: var(--acc); border-color: var(--acc); }
+.rs-list { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; line-height: 1.45; }
+.rs-checks { display: flex; flex-direction: column; gap: 4px; }
+.rs-check { display: flex; gap: 10px; align-items: center; text-align: left; padding: 6px 0; font-size: 14px; }
+.rs-box-i { flex: none; width: 22px; height: 22px; border-radius: 6px; border: 1px solid var(--line); display: grid; place-items: center; color: var(--deep); font-size: 13px; }
+.rs-check.on .rs-box-i { background: var(--acc); border-color: var(--acc); }
+.rs-check.on span:last-child { color: var(--muted); text-decoration: line-through; }
+.rs-note { min-height: 70px; }
+
+@media (orientation: portrait) {
+  .rs-casa { grid-template-columns: 1fr; }
+
+}
+@media (max-width: 520px) {
+  .rs-room-row { grid-template-columns: 1fr 90px; }
+  .rs-rt { grid-column: 1 / -1; }
+}
+
+/* A capo anche nei percorsi lunghi delle cartelle; le risorse vanno su due righe (titolo, nota) */
+.rs-casa > *, .rs-side > *, .rs-panel > * { min-width: 0; }
+.rs-panel { overflow-wrap: anywhere; }
+.rs-res { flex-direction: column; gap: 2px; }
+
+/* Piante e foto: album con una striscia di miniature, visore a tutto schermo */
+.rs-album { display: flex; flex-direction: column; gap: 6px; padding: 14px 16px; }
+.rs-album-h { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.rs-strip { display: flex; gap: 8px; overflow-x: auto; padding: 4px 0 2px; scroll-snap-type: x proximity; }
+.rs-th { flex: none; width: 168px; height: 118px; padding: 0; border-radius: 10px; overflow: hidden;
+  border: 1px solid var(--line); background: rgba(var(--shade-rgb), .35); scroll-snap-align: start; }
+.rs-th img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.rs-th.off { opacity: .35; }
+.rs-album.big .rs-th { width: 230px; height: 300px; background: #f4f1ea; }
+.rs-album.big .rs-th img { object-fit: contain; }
+.rs-pfoto { display: flex; flex-direction: column; gap: 6px; }
+.rs-addfoto { align-self: flex-start; }
+
+.rs-viewer { position: absolute; inset: 0; z-index: 30; background: #000; display: flex; flex-direction: column; }
+.rs-viewer[hidden] { display: none; }
+.rs-stage { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.rs-stage img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.rs-stage.zoom { display: block; overflow: auto; }
+.rs-stage.zoom img { max-width: none; max-height: none; width: 220%; }
+.rs-cap { padding: 10px 70px 16px; text-align: center; color: rgba(255, 255, 255, .8); font-size: 14px; line-height: 1.4; }
+.rs-viewer .rs-x { z-index: 2; color: #fff; background: rgba(0, 0, 0, .5); border-color: rgba(255, 255, 255, .3); }
+.rs-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 54px; height: 54px; border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, .25); background: rgba(0, 0, 0, .45); color: #fff; font-size: 30px; line-height: 1; }
+.rs-nav.prev { left: 12px; } .rs-nav.next { right: 12px; }
+.rs-nav[hidden] { display: none; }
+@media (max-width: 520px) {
+  .rs-th { width: 132px; height: 96px; }
+  .rs-album.big .rs-th { width: 170px; height: 230px; }
+}

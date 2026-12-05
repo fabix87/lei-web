@@ -1,0 +1,109 @@
+/* Temi di colore: cambiano solo le variabili di style.css. Lo stile (font sottili, riquadri, luci sfocate) resta.
+   "gold" = colore principale (orologio/data, icone, pulsanti), "teal" = colore secondario (onda, dettagli). */
+
+/* Abete: notte verde bosco, luci d'oro, bacche rosse */
+html[data-tema="abete"] {
+  --bg-rgb: 7, 21, 15;        --bg: #07150F;
+  --bg-2: #0F2A1D;            --deep: #0A1A12;
+  --card-rgb: 14, 40, 28;     --press-rgb: 26, 64, 44;
+  --claude-rgb: 9, 30, 20;    --shade-rgb: 3, 10, 7;
+  --line-rgb: 150, 215, 175;
+  --text-rgb: 241, 245, 238;  --text: #F1F5EE;
+  --muted-rgb: 143, 169, 154; --muted: #8FA99A;
+  --gold-rgb: 242, 198, 109;  --gold: #F2C66D;
+  --teal-rgb: 217, 84, 77;    --teal: #D9544D;
+  --on-gold: #1A1406;
+  --glow1: #1E6B43;           --glow2: #7A1F24;
+}
+
+/* Agrifoglio: rosso vino profondo, oro, foglie verdi */
+html[data-tema="agrifoglio"] {
+  --bg-rgb: 23, 10, 12;       --bg: #170A0C;
+  --bg-2: #2C1015;            --deep: #1A0B0E;
+  --card-rgb: 46, 16, 22;     --press-rgb: 74, 28, 36;
+  --claude-rgb: 36, 12, 17;   --shade-rgb: 10, 4, 5;
+  --line-rgb: 230, 170, 170;
+  --text-rgb: 247, 239, 234;  --text: #F7EFEA;
+  --muted-rgb: 179, 148, 148; --muted: #B39494;
+  --gold-rgb: 242, 198, 109;  --gold: #F2C66D;
+  --teal-rgb: 79, 180, 119;   --teal: #4FB477;
+  --on-gold: #1A1406;
+  --glow1: #7A1F24;           --glow2: #1E6B43;
+}
+
+/* Vigilia: verde scuro, rosso Natale come colore principale, oro come secondario */
+html[data-tema="vigilia"] {
+  --bg-rgb: 10, 23, 18;       --bg: #0A1712;
+  --bg-2: #123024;            --deep: #0C1C15;
+  --card-rgb: 16, 42, 31;     --press-rgb: 30, 66, 50;
+  --claude-rgb: 11, 32, 23;   --shade-rgb: 4, 11, 8;
+  --line-rgb: 160, 220, 185;
+  --text-rgb: 244, 241, 234;  --text: #F4F1EA;
+  --muted-rgb: 147, 172, 159; --muted: #93AC9F;
+  --gold-rgb: 229, 83, 75;    --gold: #E5534B;
+  --teal-rgb: 233, 196, 106;  --teal: #E9C46A;
+  --on-gold: #FFF4EE;
+  --glow1: #1E6B43;           --glow2: #8A2A2A;
+}
+
+/* Selettore dei temi (pannello che si apre tenendo premuto "Impostazioni") */
+#temaPick { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 4px 0 10px; }
+#temaPick button { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px 4px; border-radius: 14px;
+  border: 1px solid var(--line); background: var(--card); font-size: 12px; }
+#temaPick button.on { border-color: var(--gold); color: var(--gold); }
+#temaPick i { width: 100%; height: 26px; border-radius: 8px; }
+
+
+/* ---------- Decorazioni dei temi natalizi (html[data-natale], messo da temi.js) ----------
+   Solo nelle Home (tablet e iPhone): neve sul bordo alto dei riquadri, agrifoglio sul riquadro di oggi,
+   stelline sull'onda, un abete leggero in fondo alla Giornata. (La neve che cade è stata tolta: pesava sul tablet.) */
+:root {
+  --cap-1: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 12%22 preserveAspectRatio=%22none%22%3E%3Cpath d=%22M0 6C10 0 22 1 30 4C40 0 55 0 64 5C75 1 90 0 100 4C112 0 128 1 136 5C148 0 165 1 172 4C182 0 195 2 200 6V7C192 9 186 8 180 8C176 12 170 12 168 8C150 9 120 9 100 8C96 11 90 11 88 8C60 9 40 9 24 8C20 11 14 11 12 8C6 9 2 8 0 7Z%22 fill=%22%23F3F7FA%22/%3E%3C/svg%3E");
+  --cap-2: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 12%22 preserveAspectRatio=%22none%22%3E%3Cpath d=%22M0 7C8 2 18 1 26 5C38 0 52 1 60 4C72 0 84 1 96 5C108 1 118 0 130 4C142 1 158 0 166 5C178 1 190 1 200 6V7C190 9 170 8 150 8C146 12 140 12 138 8C118 9 96 9 76 8C72 11 66 12 63 8C40 9 20 9 0 8Z%22 fill=%22%23F3F7FA%22/%3E%3C/svg%3E");
+  --cap-3: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 12%22 preserveAspectRatio=%22none%22%3E%3Cpath d=%22M0 6C14 1 24 0 36 4C46 1 58 0 70 5C84 0 96 1 106 4C120 0 134 1 144 5C156 1 170 0 182 4C190 1 196 3 200 6V7C186 9 164 8 140 8C137 11 131 12 128 8C104 9 84 9 60 8C56 12 50 11 48 8C30 9 12 9 0 8Z%22 fill=%22%23F3F7FA%22/%3E%3C/svg%3E");
+}
+html[data-natale] #home .card, html[data-natale] #home .project, html[data-natale] #home .claude,
+html[data-natale] .w-home .card, html[data-natale] .w-home .w-card { position: relative; }
+html[data-natale] #home .card::before, html[data-natale] #home .project::before, html[data-natale] #home .claude::before,
+html[data-natale] .w-home .card::before, html[data-natale] .w-home .w-card::before {
+  content: ""; position: absolute; left: 14px; right: 14px; top: -1px; height: 9px; z-index: 2; pointer-events: none;
+  background: var(--cap-1) center top / 100% 100% no-repeat; opacity: .82;
+  filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, .35));
+}
+html[data-natale] #home .project:nth-child(3n+2)::before, html[data-natale] .w-home .w-card:nth-child(3n+2)::before,
+html[data-natale] #collectionBtn::before { background-image: var(--cap-2); left: 22px; }
+html[data-natale] #home .project:nth-child(3n)::before, html[data-natale] .w-home .w-card:nth-child(3n)::before,
+html[data-natale] #dayCard::before { background-image: var(--cap-3); right: 26px; }
+html[data-natale] #home .project::before, html[data-natale] .w-home .w-card::before { height: 7px; left: 10px; right: 10px; }
+
+/* Agrifoglio sul riquadro di oggi */
+html[data-natale] #home .today::after, html[data-natale] .w-home .w-top::after {
+  content: ""; position: absolute; top: 12px; right: 14px; width: 40px; height: 34px; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 48 40%22%3E%3Cpath d=%22M24 26C18 19 10 19 3 21C6 23 5 26 8 27C7 30 10 31 12 32C16 32 21 30 24 26Z%22 fill=%22%233F9A63%22/%3E%3Cpath d=%22M24 26C30 19 38 19 45 21C42 23 43 26 40 27C41 30 38 31 36 32C32 32 27 30 24 26Z%22 fill=%22%234FB477%22/%3E%3Cpath d=%22M24 26L9 24M24 26L39 24%22 stroke=%22%232C6E46%22 stroke-width=%22.8%22/%3E%3Ccircle cx=%2220.5%22 cy=%2224.5%22 r=%223.4%22 fill=%22%23D9443E%22/%3E%3Ccircle cx=%2227.5%22 cy=%2224.5%22 r=%223.4%22 fill=%22%23C93A35%22/%3E%3Ccircle cx=%2224%22 cy=%2220%22 r=%223.4%22 fill=%22%23E0524A%22/%3E%3Ccircle cx=%2223%22 cy=%2219%22 r=%221%22 fill=%22%23FFD9D2%22/%3E%3C/svg%3E") center / contain no-repeat; opacity: .9; transform: rotate(-8deg);
+}
+
+/* Stelline ferme sull'onda di Claude (animate costavano ~10% di processore) */
+html[data-natale] #home .claude::after {
+  content: ""; position: absolute; top: 18px; left: 22px; width: 13px; height: 13px; pointer-events: none; z-index: 1;
+  background: var(--gold); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M12 1L13.8 10.2 23 12 13.8 13.8 12 23 10.2 13.8 1 12 10.2 10.2Z%22 fill=%22%23000%22/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M12 1L13.8 10.2 23 12 13.8 13.8 12 23 10.2 13.8 1 12 10.2 10.2Z%22 fill=%22%23000%22/%3E%3C/svg%3E") center / contain no-repeat;
+  opacity: .85;
+  filter: none;
+}
+html[data-natale] #home .claude .claude-title::after {
+  content: ""; position: absolute; right: -16px; top: -4px; width: 9px; height: 9px; pointer-events: none;
+  background: var(--teal); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M12 1L13.8 10.2 23 12 13.8 13.8 12 23 10.2 13.8 1 12 10.2 10.2Z%22 fill=%22%23000%22/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M12 1L13.8 10.2 23 12 13.8 13.8 12 23 10.2 13.8 1 12 10.2 10.2Z%22 fill=%22%23000%22/%3E%3C/svg%3E") center / contain no-repeat;
+  opacity: .7;
+}
+
+/* Abete leggero in fondo alla Giornata (riempie lo spazio vuoto senza disturbare) */
+html[data-natale] #dayCard::after {
+  content: ""; position: absolute; right: 26px; bottom: 22px; width: 150px; height: 186px; pointer-events: none;
+  background: var(--gold); opacity: .13;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 124%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222.2%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M50 16L24 52H37L17 82H34L12 110H88L66 82H83L63 52H76Z%22/%3E%3Cpath d=%22M44 110V120H56V110%22/%3E%3Cpath d=%22M50 2L52.6 8.4 59 9 54 13 55.6 19.4 50 16 44.4 19.4 46 13 41 9 47.4 8.4Z%22 fill=%22%23000%22/%3E%3Cpath d=%22M33 70Q50 78 68 66M27 96Q52 104 76 92%22 stroke-dasharray=%221 7%22 stroke-linecap=%22round%22 stroke-width=%224%22/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 124%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222.2%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M50 16L24 52H37L17 82H34L12 110H88L66 82H83L63 52H76Z%22/%3E%3Cpath d=%22M44 110V120H56V110%22/%3E%3Cpath d=%22M50 2L52.6 8.4 59 9 54 13 55.6 19.4 50 16 44.4 19.4 46 13 41 9 47.4 8.4Z%22 fill=%22%23000%22/%3E%3Cpath d=%22M33 70Q50 78 68 66M27 96Q52 104 76 92%22 stroke-dasharray=%221 7%22 stroke-linecap=%22round%22 stroke-width=%224%22/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* Fiocco accanto ai titoli piccoli */
+html[data-natale] #home .dc-title::after, html[data-natale] .w-home .w-memo-h::after {
+  content: ""; display: inline-block; width: 11px; height: 11px; margin-left: 8px; vertical-align: -1px;
+  background: var(--teal); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.6%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9.5 3.8L12 6l2.5-2.2M9.5 20.2L12 18l2.5 2.2M3.6 10.4l3.2-.6-.9-3.2M20.4 13.6l-3.2.6.9 3.2M3.6 13.6l3.2.6-.9 3.2M20.4 10.4l-3.2-.6.9-3.2%22/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.6%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9.5 3.8L12 6l2.5-2.2M9.5 20.2L12 18l2.5 2.2M3.6 10.4l3.2-.6-.9-3.2M20.4 13.6l-3.2.6.9 3.2M3.6 13.6l3.2.6-.9 3.2M20.4 10.4l-3.2-.6.9-3.2%22/%3E%3C/svg%3E") center / contain no-repeat;
+}

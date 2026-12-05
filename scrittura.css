@@ -23,9 +23,9 @@
 .sc-ed-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
 .sc-ed-n { color: var(--gold); font-size: 12px; letter-spacing: .06em; }
 .sc-ed-title { margin: 2px 0 0; font-family: var(--thin); font-weight: 100; font-size: 30px; line-height: 1.15; }
-.sc-text { flex: 1; min-height: 0; resize: none; width: 100%; box-sizing: border-box; background: rgba(8,19,28,.45); border: 1px solid var(--line);
+.sc-text { flex: 1; min-height: 0; resize: none; width: 100%; box-sizing: border-box; background: rgba(var(--bg-rgb), .45); border: 1px solid var(--line);
   border-radius: 14px; padding: 16px 20px; color: var(--text); font-family: serif; font-size: 18px; line-height: 1.65; outline: none; }
-.sc-text:focus { border-color: rgba(242,198,109,.45); }
+.sc-text:focus { border-color: rgba(var(--gold-rgb), .45); }
 .sc-text::placeholder { color: var(--muted); opacity: .6; font-style: italic; }
 .sc-ed-foot { display: flex; align-items: center; gap: 12px; font-size: 13px; }
 .sc-words { color: var(--gold); }
@@ -42,7 +42,7 @@
 .sc-arc { font-size: 13px; line-height: 1.45; color: var(--muted); margin: 6px 0; }
 .sc-arc b { color: var(--teal); font-weight: 400; }
 .sc-open { font-size: 14px; line-height: 1.45; margin: 0; color: var(--gold); }
-.sc-mynote { font-size: 14px; line-height: 1.45; margin: 0 0 6px; padding: 8px 10px; border-radius: 10px; background: rgba(8,19,28,.5); }
+.sc-mynote { font-size: 14px; line-height: 1.45; margin: 0 0 6px; padding: 8px 10px; border-radius: 10px; background: rgba(var(--bg-rgb), .5); }
 .sc-quick { display: flex; gap: 6px; margin-top: 6px; }
 .sc-quick .field { flex: 1; font-size: 14px; padding: 8px 10px; }
 .sc-rule { margin: 18px 0 0; font-size: 12px; color: var(--muted); font-style: italic; line-height: 1.45; }
@@ -53,14 +53,14 @@
 .sc-thesis { font-size: 17px; line-height: 1.5; margin: 0 0 6px; }
 .sc-motto { font-family: serif; font-style: italic; color: var(--gold); font-size: 17px; margin: 0 0 6px; }
 .sc-factions { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 14px; }
-.sc-faction { background: rgba(8,19,28,.5); border: 1px solid var(--line); border-radius: 14px; padding: 12px; text-align: center; }
+.sc-faction { background: rgba(var(--bg-rgb), .5); border: 1px solid var(--line); border-radius: 14px; padding: 12px; text-align: center; }
 .sc-emblem { width: 92px; height: 92px; margin: 0 auto 8px; color: var(--gold); }
 .sc-emblem svg { width: 100%; height: 100%; }
 .sc-f-name { font-size: 15px; }
 .sc-f-em { color: var(--teal); font-size: 12px; margin: 2px 0 6px; }
 .sc-f-txt { color: var(--muted); font-size: 12px; line-height: 1.4; }
 .sc-swatches { display: flex; flex-wrap: wrap; gap: 8px; }
-.sc-swatch { display: flex; align-items: center; gap: 8px; padding: 6px 12px 6px 6px; border-radius: 999px; background: rgba(8,19,28,.5); border: 1px solid var(--line); font-size: 13px; }
+.sc-swatch { display: flex; align-items: center; gap: 8px; padding: 6px 12px 6px 6px; border-radius: 999px; background: rgba(var(--bg-rgb), .5); border: 1px solid var(--line); font-size: 13px; }
 .sc-chip { width: 22px; height: 22px; border-radius: 50%; }
 .sc-hex { color: var(--muted); font-size: 11px; }
 
