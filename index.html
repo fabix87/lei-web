@@ -84,11 +84,21 @@
 
     <footer class="w-sync">
       <span class="w-sync-state" id="syncState"></span>
+      <button class="w-tema-btn" id="temaBtn" aria-label="Colori di Lei"></button>
       <button class="w-sync-btn" id="syncBtn"><span class="w-sync-icon"></span><span>Sincronizza</span></button>
     </footer>
   </main>
   </div>
   <div class="w-dots" id="wDots"><i></i><i class="on"></i></div>
+
+  <!-- Colori di Lei (temi, anche natalizi): stessa scelta del tablet, salvata su questo dispositivo -->
+  <div class="sheet w-tema-sheet" id="temaSheet" hidden>
+    <div class="sheet-box">
+      <h3>Colori di Lei</h3>
+      <div id="temaPick"></div>
+      <div class="row"><button id="temaClose">Chiudi</button></div>
+    </div>
+  </div>
 
   <div id="toast" class="toast" hidden></div>
 

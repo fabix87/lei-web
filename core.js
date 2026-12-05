@@ -42,7 +42,8 @@
     wallet: '<path d="M4 7h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a1 1 0 0 1-1-1z"/><path d="M4 7l11-3v3M16 13h2"/>',
     discs: '<rect x="4" y="5" width="9" height="14" rx="1"/><circle cx="16" cy="12" r="5"/><circle cx="16" cy="12" r="1"/>',
     sync: '<path d="M20 12a8 8 0 0 1-14 5.3M4 12a8 8 0 0 1 14-5.3"/><path d="M18 3v4h-4M6 21v-4h4"/>',
-    check: '<path d="M4 12l5 5L20 6"/>'
+    check: '<path d="M4 12l5 5L20 6"/>',
+    palette: '<path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.6-.8 1.6-1.6 0-.9-.6-1.3-.6-2.1 0-.9.7-1.5 1.6-1.5H17a4 4 0 0 0 4-4c0-4.8-4-8.8-9-8.8z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="14.5" cy="7" r="1"/>'
   };
   const svg = name => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">${ICONS[name] || ""}</svg>`;
 
@@ -173,6 +174,39 @@
     renderSync();
   }
 
+  // ---- Colori di Lei: come il pannello del tablet (temi.js applica e salva la scelta in localStorage) ----
+  function setupTema() {
+    const sheet = $("#temaSheet"), host = $("#temaPick");
+    if (!sheet || !window.LEI_TEMI) return;
+    $("#temaBtn").innerHTML = svg("palette");
+    const meta = document.querySelector('meta[name="theme-color"]');
+    const draw = () => {
+      const cur = document.documentElement.dataset.tema || "";
+      host.innerHTML = "";
+      window.LEI_TEMI.forEach(t => {
+        const b = document.createElement("button");
+        b.dataset.tema = t.id;
+        b.className = t.id === cur ? "on" : "";
+        const sw = document.createElement("i");
+        sw.style.background = `linear-gradient(90deg, ${t.c[0]} 0 50%, ${t.c[1]} 50% 75%, ${t.c[2]} 75%)`;
+        const n = document.createElement("span");
+        n.textContent = t.nome;
+        b.append(sw, n);
+        b.addEventListener("click", () => {
+          window.LeiApplicaTema(t.id, true);
+          if (meta) meta.content = t.c[0];
+          draw();
+        });
+        host.appendChild(b);
+      });
+    };
+    const t0 = window.LEI_TEMI.find(t => t.id === (document.documentElement.dataset.tema || ""));
+    if (meta && t0) meta.content = t0.c[0];
+    $("#temaBtn").addEventListener("click", () => { draw(); sheet.hidden = false; });
+    $("#temaClose").addEventListener("click", () => { sheet.hidden = true; });
+    sheet.addEventListener("click", e => { if (e.target === sheet) sheet.hidden = true; });
+  }
+
   // ---- Chiudere una sezione con lo scorrimento dal bordo sinistro (su iPhone non c'è il tasto Back) ----
   function setupEdgeSwipe() {
     let x0 = null, y0 = 0;
@@ -196,6 +230,7 @@
     setInterval(() => { const m = new Date().getMinutes(); tick(); if (m !== lastMinute) { lastMinute = m; renderDay(); } }, 10000);
     setupCards();
     setupSync();
+    setupTema();
     setupEdgeSwipe();
     setupPager();
   });

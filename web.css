@@ -149,3 +149,11 @@ input, textarea, select { font-size: 16px !important; }   /* sotto i 16px Safari
 html, body { overflow: hidden; max-width: 100vw; touch-action: pan-y; }
 .glow { max-width: 100vw; }
 .sec-tabs .pill { white-space: nowrap; flex: none; padding: 7px 13px; }
+
+/* Colori di Lei: pulsante tondo accanto a Sincronizza e pannello con i temi */
+.w-tema-btn { flex: none; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; padding: 10px;
+  border: 1px solid var(--line); background: var(--card); color: var(--gold); }
+.w-tema-btn svg { width: 100%; height: 100%; }
+.w-tema-sheet { position: fixed; z-index: 40; }
+.w-tema-sheet #temaPick { grid-template-columns: repeat(2, 1fr); }
+.w-tema-sheet #temaPick i { height: 34px; }
