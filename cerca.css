@@ -45,6 +45,7 @@
 .cl-fit.media { color: var(--acc); border-color: var(--acc); }
 .cl-fit.mediabassa { color: var(--gold); border-color: rgba(var(--gold-rgb), .5); }
 .cl-reasons { font-size: 13px; color: var(--muted); line-height: 1.45; }
+.cl-claude { font-size: 13px; line-height: 1.45; color: var(--text); border-left: 2px solid rgba(var(--gold-rgb), .55); padding-left: 9px; }
 .cl-gaps { display: flex; flex-wrap: wrap; gap: 5px; }
 .cl-gap { font-size: 11px; padding: 2px 8px; border-radius: 6px; border: 1px dashed var(--line); color: var(--text); }
 

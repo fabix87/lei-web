@@ -96,17 +96,18 @@
 
   // ---------- Dati ----------
   const PATH = "jobs?select=id,source_key,source,url,title,company,location,description,salary,contract_hint,published_at,published_label,note,status,status_note,added_at&order=added_at.desc,id.desc";
-  const PATH_SET = "settings?key=in.(jobProfile,jobLastSearch)&select=key,value";
+  const PATH_SET = "settings?key=in.(jobProfile,jobLastSearch,jobBacheca)&select=key,value";
   let root = null, ui = {}, data = null, tab = "nuovi", contractFilter = "", searching = false;
 
   async function loadAll(cacheOnly) {
     const get = p => (cacheOnly ? DB.peek(p) : DB.load(p));
     const [jobs, settings] = await Promise.all([get(PATH), get(PATH_SET)]);
     const set = Object.fromEntries(settings.map(s => [s.key, s.value]));
-    let profile = FALLBACK_PROFILE, last = null;
+    let profile = FALLBACK_PROFILE, last = null, bacheca = null;
+    try { if (set.jobBacheca) bacheca = JSON.parse(set.jobBacheca); } catch (e) { }
     try { if (set.jobProfile) profile = Object.assign({}, FALLBACK_PROFILE, JSON.parse(set.jobProfile)); } catch (e) { }
     try { if (set.jobLastSearch) last = JSON.parse(set.jobLastSearch); } catch (e) { }
-    return { jobs, profile, last };
+    return { jobs, profile, last, bacheca };
   }
   async function refresh() {
     try { data = await loadAll(false); render(); }
@@ -212,12 +213,14 @@
     const upd = h("button", "pill small gold cc-upd", searching ? "Cerco…" : "Aggiorna ricerca");
     upd.disabled = searching;
     upd.addEventListener("click", openUpdateInfo);
+    const bach = h("button", "pill small", "⟳ Bacheca");
+    bach.addEventListener("click", openBacheca);
     const paste = h("button", "pill small", "+ Incolla");
     paste.addEventListener("click", openPaste);
     const prof = h("button", "pill small", "Profilo");
     prof.addEventListener("click", openProfile);
     const acts = h("div", "cc-actions");
-    acts.append(upd, paste, prof);
+    acts.append(upd, bach, paste, prof);
     ui.bar.appendChild(acts);
   }
 
@@ -270,6 +273,7 @@
     [j.location || "Sede N/D", j.published_label || (j.published_at ? D.label(D.parse(j.published_at), { day: "numeric", month: "short" }) : "data N/D"), j.salary || "Compenso N/D", CONTRACT_LABEL[s.contract]]
       .forEach(x => facts.appendChild(h("span", "cc-fact", x)));
     c.append(top, facts, h("div", "cl-reasons", s.reasons.join(" ")));
+    if (j.note) c.appendChild(h("div", "cl-claude", j.note));
     if (s.gaps.length) {
       const g = h("div", "cl-gaps");
       s.gaps.forEach(x => g.appendChild(h("span", "cl-gap", x)));
@@ -318,7 +322,6 @@
     const box = sheet(j.title);
     box.appendChild(h("p", null, `${j.company || "Azienda N/D"} · ${j.location || "sede N/D"} · ${FIT_LABEL[s.fit]} (${s.score})`));
     box.appendChild(h("p", "cl-reasons", s.reasons.join(" ")));
-    if (j.note) box.appendChild(h("p", "cc-note", j.note));
     if (j.description) box.appendChild(h("p", "cc-desc", j.description));
     const note = area(j.status_note, "La tua nota (candidatura, contatti, motivo dello scarto…)");
     note.classList.add("cc-notefield");
@@ -349,6 +352,19 @@
     box.appendChild(h("p", "cc-quote", "«aggiorna la ricerca lavoro»"));
     box.appendChild(h("p", null, "Claude cerca su LinkedIn, Indeed e gli altri portali, legge ogni annuncio, salta quelli che hai scartato e quelli contro le tue regole, e li aggiunge qui con un suo commento. Li trovi in «Nuovi», qui e sull'iPhone."));
     rowButtons(box, [["Ricerca automatica (Jooble)", null, () => { closeSheet(); runSearch(); }], ["Ho capito", "primary", closeSheet]]);
+  }
+
+  // Sincronizzazione con la bacheca "Annunci ottobre 2026" (artifact su claude.ai, che Fabio modifica anche a mano).
+  // Lei non può leggere claude.ai: la fa Claude dal computer (docs/aggiorna-lavoro.md, «sincronizza la ricerca lavoro»).
+  function openBacheca() {
+    const box = sheet("Sincronizza con la bacheca");
+    const b = data.bacheca;
+    box.appendChild(h("p", null, b ? `Ultima sincronizzazione: ${D.label(D.parse(String(b.syncedAt || b.date).slice(0, 10)), { day: "numeric", month: "long", year: "numeric" })} · ${b.added} annunci arrivati, ${b.removed} tolti.` : "La bacheca non è ancora stata sincronizzata."));
+    if (b && b.note) box.appendChild(h("p", "cl-claude", b.note));
+    box.appendChild(h("p", null, "La bacheca «Annunci ottobre 2026» sta su claude.ai e Lei non può leggerla da sola. Per allinearle chiedi a Claude, dal Mac o dal PC (Claude Code nella cartella lei-launcher):"));
+    box.appendChild(h("p", "cc-quote", "«sincronizza la ricerca lavoro»"));
+    box.appendChild(h("p", null, "Gli annunci nuovi della bacheca arrivano in «Nuovi»; quelli che hai escluso o che sono stati tolti dalla bacheca finiscono in «Scartati» con il motivo. Gli annunci che hai salvato o a cui ti sei candidato qui non vengono toccati, e i tuoi scarti fatti in Lei passano alla bacheca."));
+    rowButtons(box, [["Ho capito", null, closeSheet]].concat(b && b.url ? [["Apri la bacheca ↗", "primary", () => K.L.openUrl(b.url, "com.android.chrome")]] : []));
   }
 
   function openPaste() {
