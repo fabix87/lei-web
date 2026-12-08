@@ -2,7 +2,7 @@
 // File dell'app: prima la rete (così gli aggiornamenti arrivano subito), se manca si usa la copia.
 // File grandi e fissi (lettura delle copertine): prima la copia.
 // L'archivio online (Supabase) e i cataloghi non passano di qui: ci pensa db.js con la sua copia locale.
-const CACHE = "lei-web-20261205-030429";
+const CACHE = "lei-web-20261208-110025";
 const CORE = [
   "./", "index.html", "web.css", "style.css", "scrittura.css", "collection.css",
   "config.js", "core.js", "db.js", "sync.js", "sections.js", "allenamento.js", "dieta.js", "scrittura.js",
@@ -11,7 +11,7 @@ const CORE = [
 const BIG = /\.(gz|wasm\.js)$|tesseract/;
 
 self.addEventListener("install", e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE.map(u => new Request(u, { cache: "reload" })))).then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", e => {
   e.waitUntil(caches.keys()

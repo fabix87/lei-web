@@ -74,6 +74,12 @@ window.LEI_CONFIG = {
   // Pagina "Focus": durate disponibili in minuti e quella proposta all'inizio
   focus: { durations: [15, 25, 45, 60], default: 25 },
 
+  // Web app (siti con icona) in cima a "Tutte le app": si aprono in Chrome.
+  // img = file in assets (niente sottocartelle). Con Lei come Home Chrome non offre "Installa app": si passa da qui.
+  webApps: [
+    { label: "Cronache del Tavolo", url: "https://fabix87.github.io/cronache-web/", img: "cronache-icon.png" }
+  ],
+
   // Zone di app nella Home: tolte il 2026-12-05 (richiesta di Fabio). Le app restano in "Tutte le app".
   // Per rimetterle: rinomina zoneArchiviate in zones.
   zones: [],
