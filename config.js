@@ -77,7 +77,8 @@ window.LEI_CONFIG = {
   // Web app (siti con icona) in cima a "Tutte le app": si aprono in Chrome.
   // img = file in assets (niente sottocartelle). Con Lei come Home Chrome non offre "Installa app": si passa da qui.
   webApps: [
-    { label: "Cronache del Tavolo", url: "https://fabix87.github.io/cronache-web/", img: "cronache-icon.png" }
+    { label: "Cronache del Tavolo", url: "https://fabix87.github.io/cronache-web/", img: "cronache-icon.png" },
+    { label: "CheSiGuarda", url: "https://fabix87.github.io/stasera-web/", img: "stasera-icon.png" }
   ],
 
   // Zone di app nella Home: tolte il 2026-12-05 (richiesta di Fabio). Le app restano in "Tutte le app".
